@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' · Admin'">Admin</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div th:fragment="nav(active)">
+  <div class="topbar">
+    <strong>Simple CMS</strong>
+    <button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false"
+            onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+  </div>
+  <nav class="side" id="sidebar" aria-label="Admin">
+    <div class="brand">Simple CMS</div>
+    <a th:href="@{/admin}" th:classappend="${active=='dashboard'} ? 'active'">Dashboard</a>
+    <a th:href="@{/admin/pages}" th:classappend="${active=='pages'} ? 'active'">Pages</a>
+    <a th:href="@{/admin/media}" th:classappend="${active=='media'} ? 'active'">Media</a>
+    <a th:href="@{/}" target="_blank" rel="noopener">View site</a>
+    <div class="spacer"></div>
+    <div class="who">Signed in as <span sec:authentication="name">admin</span></div>
+    <form th:action="@{/logout}" method="post"><button class="linklike" type="submit">Sign out</button></form>
+  </nav>
+</div>
+<div th:fragment="flash">
+  <div class="flash ok" th:if="${msg}" th:text="${msg}" role="status"></div>
+  <div class="flash bad" th:if="${error}" th:text="${error}" role="alert"></div>
+</div>
+</body>
+</html>

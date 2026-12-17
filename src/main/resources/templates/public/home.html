@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple CMS</title>
+  <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<header><a class="logo" th:href="@{/}">Simple CMS</a><a class="admin" th:href="@{/admin}">Admin</a></header>
+<main>
+  <h1>Pages</h1>
+  <p th:if="${#lists.isEmpty(pages)}">Nothing is published yet.</p>
+  <ul class="list">
+    <li th:each="p : ${pages}">
+      <a th:href="@{/p/{s}(s=${p.slug})}" th:text="${p.title}">Title</a>
+      <small th:text="'Updated ' + ${#temporals.format(p.updatedAt,'dd MMM yyyy')}">date</small>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

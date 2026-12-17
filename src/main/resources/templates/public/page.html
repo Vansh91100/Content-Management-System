@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${page.title}">Page</title>
+  <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<header><a class="logo" th:href="@{/}">Simple CMS</a><a class="admin" th:href="@{/admin}">Admin</a></header>
+<main>
+  <article>
+    <h1 th:text="${page.title}">Title</h1>
+    <img class="hero" th:if="${page.featuredImage}" th:src="@{${page.featuredImage}}" alt="">
+    <!-- Content is written by authenticated admins only, so it is rendered as HTML. -->
+    <div th:utext="${page.content}"></div>
+  </article>
+</main>
+<footer><a th:href="@{/}">All pages</a></footer>
+</body>
+</html>

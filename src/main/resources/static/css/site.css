@@ -1,0 +1,15 @@
+:root{font-family:Georgia,"Times New Roman",serif;color:#1d2328}
+body{margin:0;background:#fbfbfa;line-height:1.7}
+header,main,footer{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding-top:28px;padding-bottom:18px;border-bottom:1px solid #dcdcd8;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+header a.logo{font-size:1.3rem;font-weight:700;color:#1d2328;text-decoration:none}
+header a.admin{font:0.85rem system-ui,sans-serif;color:#5b6670}
+main{padding-top:28px;padding-bottom:40px}
+h1{line-height:1.2}
+a{color:#0e7490}
+img{max-width:100%;height:auto}
+.hero{width:100%;max-height:340px;object-fit:cover;border-radius:4px;margin-bottom:18px}
+.list{list-style:none;padding:0}
+.list li{padding:14px 0;border-bottom:1px solid #e6e6e2}
+.list small{display:block;color:#6a747d;font-family:system-ui,sans-serif}
+footer{padding-bottom:30px;color:#6a747d;font:0.85rem system-ui,sans-serif}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin :: head(${page.id == null} ? 'New page' : 'Edit page')}"></head>
+<body>
+<div class="shell">
+  <div th:replace="~{fragments/admin :: nav('pages')}"></div>
+  <main class="main">
+    <div class="head">
+      <h1 th:text="${page.id == null} ? 'New page' : 'Edit page'">Page</h1>
+      <a class="btn ghost" th:href="@{/admin/pages}">Back to pages</a>
+    </div>
+    <form class="card" th:action="@{/admin/pages}" th:object="${page}" method="post">
+      <input type="hidden" th:field="*{id}">
+
+      <label for="title">Title</label>
+      <input type="text" id="title" th:field="*{title}" maxlength="150" required>
+      <div class="err" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+
+      <div class="row">
+        <div>
+          <label for="slug">Slug</label>
+          <input type="text" id="slug" th:field="*{slug}" maxlength="160" placeholder="Generated from the title if empty">
+          <div class="hint">The page address will be /p/your-slug</div>
+          <div class="err" th:if="${#fields.hasErrors('slug')}" th:errors="*{slug}"></div>
+        </div>
+        <div>
+          <label for="status">Status</label>
+          <select id="status" th:field="*{status}">
+            <option value="DRAFT">Draft (hidden from the site)</option>
+            <option value="PUBLISHED">Published (live)</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="featuredImage">Featured image</label>
+      <select id="featuredImage" th:field="*{featuredImage}">
+        <option value="">None</option>
+        <option th:each="m : ${media}" th:value="${m.url}" th:text="${m.originalName}"></option>
+      </select>
+      <div class="hint">Upload images in <a th:href="@{/admin/media}">Media</a> first.</div>
+
+      <label for="content">Content (HTML)</label>
+      <div class="editor-tools">
+        <select id="imgPicker" aria-label="Image to insert">
+          <option value="">Choose an image to insert…</option>
+          <option th:each="m : ${media}" th:value="${m.url}" th:text="${m.originalName}"></option>
+        </select>
+        <button type="button" class="btn ghost small" id="insertImg">Insert image</button>
+      </div>
+      <textarea id="content" th:field="*{content}"></textarea>
+
+      <p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" type="submit">Save page</button>
+        <a class="btn ghost" th:href="@{/admin/pages}">Cancel</a>
+      </p>
+    </form>
+  </main>
+</div>
+<script>
+  document.getElementById('insertImg').addEventListener('click', function () {
+    var url = document.getElementById('imgPicker').value;
+    if (!url) return;
+    var ta = document.getElementById('content');
+    var tag = '<img src="' + url + '" alt="" style="max-width:100%">';
+    var s = ta.selectionStart || 0, e = ta.selectionEnd || 0;
+    ta.value = ta.value.slice(0, s) + tag + ta.value.slice(e);
+    ta.focus();
+    ta.selectionStart = ta.selectionEnd = s + tag.length;
+  });
+</script>
+</body>
+</html>

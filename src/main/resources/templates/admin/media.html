@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin :: head('Media')}"></head>
+<body>
+<div class="shell">
+  <div th:replace="~{fragments/admin :: nav('media')}"></div>
+  <main class="main">
+    <div class="head"><h1>Media</h1></div>
+    <div th:replace="~{fragments/admin :: flash}"></div>
+    <form class="card upload" th:action="@{/admin/media/upload}" method="post" enctype="multipart/form-data">
+      <label for="files" style="margin:0">Add images</label>
+      <input type="file" id="files" name="files" accept=".jpg,.jpeg,.png,.gif,.webp" multiple required>
+      <button class="btn" type="submit">Upload</button>
+      <span class="hint">JPG, PNG, GIF or WEBP, up to 5 MB each.</span>
+    </form>
+
+    <div class="card empty" th:if="${#lists.isEmpty(files)}">No images yet. Upload one above.</div>
+    <div class="grid" th:unless="${#lists.isEmpty(files)}">
+      <div class="tile" th:each="f : ${files}">
+        <img th:src="@{${f.url}}" th:alt="${f.originalName}" loading="lazy">
+        <div class="meta">
+          <b th:text="${f.originalName}" th:title="${f.originalName}">name</b>
+          <span th:text="${#numbers.formatDecimal(f.sizeBytes / 1024.0, 1, 1)} + ' KB'">0 KB</span>
+          <div class="btns">
+            <button type="button" class="btn ghost small" th:data-url="${f.url}"
+                    onclick="navigator.clipboard.writeText(location.origin + this.dataset.url);this.textContent='Copied'">Copy URL</button>
+            <form th:action="@{/admin/media/{id}/delete(id=${f.id})}" method="post"
+                  onsubmit="return confirm('Delete this image? Pages using it will show a broken image.')">
+              <button class="btn danger small" type="submit">Delete</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

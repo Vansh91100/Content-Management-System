@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin :: head('Sign in')}"></head>
+<body>
+<div class="login-wrap">
+  <form class="card login" th:action="@{/login}" method="post">
+    <h1>Sign in</h1>
+    <p class="hint">Administrators only.</p>
+    <div class="flash bad" th:if="${param.error}" role="alert">Wrong username or password.</div>
+    <div class="flash ok" th:if="${param.logout}" role="status">You have signed out.</div>
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" autocomplete="current-password" required>
+    <p><button class="btn" type="submit" style="width:100%;margin-top:18px">Sign in</button></p>
+  </form>
+</div>
+</body>
+</html>
